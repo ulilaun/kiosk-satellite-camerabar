@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "ks-camera-bar",
   "name": "CameraBar",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "apiVersion": 1,
   "minAppVersion": "2026.10.25",
   "minAndroidSdk": 26,
@@ -153,12 +153,149 @@
       "description": "End the dashboard beside the bar instead of under it."
     },
     {
-      "key": "onlyCameraViews",
-      "type": "boolean",
-      "title": "Only over camera views",
-      "default": false,
+      "key": "showMode",
+      "type": "select",
+      "title": "Show the bar",
+      "default": "Everywhere",
       "group": "Behavior",
-      "description": "Show the bar only while a camera view is open. Hide the bar on is then ignored."
+      "description": "Everywhere except the Hide the bar on pages, or Only on the Show the bar on pages.",
+      "options": [
+        "Everywhere",
+        "Only on"
+      ]
+    },
+    {
+      "key": "showOn",
+      "type": "list",
+      "title": "Pages",
+      "group": "Show the bar on",
+      "description": "The bar shows on these dashboard pages.",
+      "addTitle": "Add page",
+      "maxItems": 32,
+      "row": {
+        "title": "page"
+      },
+      "fields": [
+        {
+          "key": "page",
+          "type": "dashboard",
+          "title": "Page",
+          "required": true
+        }
+      ],
+      "visibleWhen": {
+        "key": "showMode",
+        "equals": "Only on"
+      },
+      "default": []
+    },
+    {
+      "key": "showCameraViews",
+      "type": "boolean",
+      "title": "Camera views",
+      "default": false,
+      "group": "Show the bar on",
+      "description": "Show the bar while a camera view is open.",
+      "visibleWhen": {
+        "key": "showMode",
+        "equals": "Only on"
+      }
+    },
+    {
+      "key": "showCameraView",
+      "type": "cameraView",
+      "title": "Only this camera view",
+      "default": "",
+      "group": "Show the bar on",
+      "description": "Leave empty to show the bar over every camera view.",
+      "visibleWhen": {
+        "key": "showCameraViews",
+        "equals": true
+      }
+    },
+    {
+      "key": "showCalendar",
+      "type": "boolean",
+      "title": "Calendar",
+      "default": false,
+      "group": "Show the bar on",
+      "description": "Show the bar while the Calendar is open.",
+      "visibleWhen": {
+        "key": "showMode",
+        "equals": "Only on"
+      }
+    },
+    {
+      "key": "showMusicLibrary",
+      "type": "boolean",
+      "title": "Music Library",
+      "default": false,
+      "group": "Show the bar on",
+      "description": "Show the bar while the Music Library is open.",
+      "visibleWhen": {
+        "key": "showMode",
+        "equals": "Only on"
+      }
+    },
+    {
+      "key": "showAlarms",
+      "type": "boolean",
+      "title": "Alarms",
+      "default": false,
+      "group": "Show the bar on",
+      "description": "Show the bar while the alarm list is open.",
+      "visibleWhen": {
+        "key": "showMode",
+        "equals": "Only on"
+      }
+    },
+    {
+      "key": "showAppLauncher",
+      "type": "boolean",
+      "title": "App launcher",
+      "default": false,
+      "group": "Show the bar on",
+      "description": "Show the bar while the app launcher is open.",
+      "visibleWhen": {
+        "key": "showMode",
+        "equals": "Only on"
+      }
+    },
+    {
+      "key": "showCallKiosk",
+      "type": "boolean",
+      "title": "Call a kiosk",
+      "default": false,
+      "group": "Show the bar on",
+      "description": "Show the bar while Call a kiosk is open.",
+      "visibleWhen": {
+        "key": "showMode",
+        "equals": "Only on"
+      }
+    },
+    {
+      "key": "showNowPlaying",
+      "type": "boolean",
+      "title": "Now Playing",
+      "default": false,
+      "group": "Show the bar on",
+      "description": "Show the bar while Now Playing is open.",
+      "visibleWhen": {
+        "key": "showMode",
+        "equals": "Only on"
+      }
+    },
+    {
+      "key": "showOverlayPages",
+      "type": "boolean",
+      "title": "Other pages over the dashboard",
+      "default": false,
+      "group": "Show the bar on",
+      "description": "Show the bar while a page over the dashboard is open.",
+      "visibleWhen": {
+        "key": "showMode",
+        "equals": "Only on"
+      }
     },
     {
       "key": "hideOn",
@@ -179,7 +316,11 @@
           "title": "Page",
           "required": true
         }
-      ]
+      ],
+      "visibleWhen": {
+        "key": "showMode",
+        "notEquals": "Only on"
+      }
     },
     {
       "key": "hideCameraViews",
@@ -187,7 +328,11 @@
       "title": "Camera views",
       "default": false,
       "group": "Hide the bar on",
-      "description": "Hide the bar while a camera view is open. Needs Kiosk Satellite 2026.11.14."
+      "description": "Hide the bar while a camera view is open. Needs Kiosk Satellite 2026.11.14.",
+      "visibleWhen": {
+        "key": "showMode",
+        "notEquals": "Only on"
+      }
     },
     {
       "key": "hideCalendar",
@@ -195,7 +340,11 @@
       "title": "Calendar",
       "default": false,
       "group": "Hide the bar on",
-      "description": "Hide the bar while the Calendar is open. Needs Kiosk Satellite 2026.11.14."
+      "description": "Hide the bar while the Calendar is open. Needs Kiosk Satellite 2026.11.14.",
+      "visibleWhen": {
+        "key": "showMode",
+        "notEquals": "Only on"
+      }
     },
     {
       "key": "hideMusicLibrary",
@@ -203,7 +352,11 @@
       "title": "Music Library",
       "default": false,
       "group": "Hide the bar on",
-      "description": "Hide the bar while the Music Library is open. Needs Kiosk Satellite 2026.11.14."
+      "description": "Hide the bar while the Music Library is open. Needs Kiosk Satellite 2026.11.14.",
+      "visibleWhen": {
+        "key": "showMode",
+        "notEquals": "Only on"
+      }
     },
     {
       "key": "hideAlarms",
@@ -211,7 +364,11 @@
       "title": "Alarms",
       "default": false,
       "group": "Hide the bar on",
-      "description": "Hide the bar while the alarm list is open. Needs Kiosk Satellite 2026.11.14."
+      "description": "Hide the bar while the alarm list is open. Needs Kiosk Satellite 2026.11.14.",
+      "visibleWhen": {
+        "key": "showMode",
+        "notEquals": "Only on"
+      }
     },
     {
       "key": "hideAppLauncher",
@@ -219,7 +376,11 @@
       "title": "App launcher",
       "default": false,
       "group": "Hide the bar on",
-      "description": "Hide the bar while the app launcher is open. Needs Kiosk Satellite 2026.11.14."
+      "description": "Hide the bar while the app launcher is open. Needs Kiosk Satellite 2026.11.14.",
+      "visibleWhen": {
+        "key": "showMode",
+        "notEquals": "Only on"
+      }
     },
     {
       "key": "hideCallKiosk",
@@ -227,7 +388,11 @@
       "title": "Call a kiosk",
       "default": false,
       "group": "Hide the bar on",
-      "description": "Hide the bar while Call a kiosk is open. Needs Kiosk Satellite 2026.11.14."
+      "description": "Hide the bar while Call a kiosk is open. Needs Kiosk Satellite 2026.11.14.",
+      "visibleWhen": {
+        "key": "showMode",
+        "notEquals": "Only on"
+      }
     },
     {
       "key": "hideNowPlaying",
@@ -235,7 +400,11 @@
       "title": "Now Playing",
       "default": false,
       "group": "Hide the bar on",
-      "description": "Hide the bar while Now Playing is open. Needs Kiosk Satellite 2026.11.14."
+      "description": "Hide the bar while Now Playing is open. Needs Kiosk Satellite 2026.11.14.",
+      "visibleWhen": {
+        "key": "showMode",
+        "notEquals": "Only on"
+      }
     },
     {
       "key": "hideOverlayPages",
@@ -243,7 +412,11 @@
       "title": "Other pages over the dashboard",
       "default": false,
       "group": "Hide the bar on",
-      "description": "Hide the bar while overlay pages over the dashboard is open. Needs Kiosk Satellite 2026.11.14."
+      "description": "Hide the bar while overlay pages over the dashboard is open. Needs Kiosk Satellite 2026.11.14.",
+      "visibleWhen": {
+        "key": "showMode",
+        "notEquals": "Only on"
+      }
     }
   ],
   "commands": [

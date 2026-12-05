@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0
+
+- **Added** **Show the bar**: Everywhere (as before, with **Hide the bar on**) or Only on the pages and screens chosen under the new **Show the bar on**. Each group shows only for its choice. **Only this camera view** limits a camera-view bar to one camera view.
+- **Removed** **Only over camera views** from 0.7.x. Use Show the bar Only on with Camera views instead.
+
 ## 0.7.1 (fork ulilaun/kiosk-satellite-camerabar)
 
 - **Changed** name "CameraBar" and plugin ID `ks-camera-bar`. This is a new plugin for Kiosk Satellite: remove Haustür-Leiste and install CameraBar.

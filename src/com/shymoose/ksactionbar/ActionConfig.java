@@ -32,15 +32,20 @@ final class ActionConfig {
     final List<String> hideOn;
     /** Kiosk screens, as navigation.view names them, where the bar stays hidden. */
     final java.util.Set<String> hideScreens;
-    /** Show the bar only while a camera view is on top, and nowhere else. */
-    final boolean onlyCameraViews;
+    /** Show the bar Only on the Show the bar on pages and screens, instead of everywhere but the hidden ones. */
+    final boolean showOnly;
+    final List<String> showOn;
+    /** Kiosk screens, as navigation.view names them, where an Only on bar shows. */
+    final java.util.Set<String> showScreens;
+    /** The one camera view an Only on bar shows over, or empty for all of them. */
+    final String showCameraView;
     final List<ActionItem> items;
     /** One line per row that could not be used. */
     final List<String> problems;
 
     private ActionConfig(Edge edge, boolean labels, float scale, float opacity, Collapse collapse, int autoCollapse,
-                         boolean makeRoom, List<String> hideOn, java.util.Set<String> hideScreens, boolean onlyCameraViews,
-                         List<ActionItem> items, List<String> problems) {
+                         boolean makeRoom, List<String> hideOn, java.util.Set<String> hideScreens, boolean showOnly,
+                         List<String> showOn, java.util.Set<String> showScreens, String showCameraView, List<ActionItem> items, List<String> problems) {
         this.edge = edge;
         this.vertical = edge == Edge.LEFT || edge == Edge.RIGHT;
         this.labels = labels;
@@ -51,7 +56,10 @@ final class ActionConfig {
         this.makeRoom = makeRoom;
         this.hideOn = Collections.unmodifiableList(hideOn);
         this.hideScreens = Collections.unmodifiableSet(hideScreens);
-        this.onlyCameraViews = onlyCameraViews;
+        this.showOnly = showOnly;
+        this.showOn = Collections.unmodifiableList(showOn);
+        this.showScreens = Collections.unmodifiableSet(showScreens);
+        this.showCameraView = showCameraView;
         this.items = Collections.unmodifiableList(items);
         this.problems = Collections.unmodifiableList(problems);
     }
@@ -93,9 +101,20 @@ final class ActionConfig {
         for (int i = 0; i < SCREEN_SETTINGS.length; i += 2) {
             if (Boolean.TRUE.equals(settings.get(SCREEN_SETTINGS[i]))) hideScreens.add(SCREEN_SETTINGS[i + 1]);
         }
-        boolean onlyCameraViews = Boolean.TRUE.equals(settings.get("onlyCameraViews"));
+        boolean showOnly = "Only on".equals(text(settings, "showMode"));
+        List<String> showOn = new ArrayList<>();
+        for (Map<?, ?> row : ActionItem.rows(settings.get("showOn"))) {
+            String page = ActionItem.text(row, "page");
+            if (!page.isEmpty()) showOn.add(Paths.hideEntry(page));
+        }
+        java.util.Set<String> showScreens = new java.util.HashSet<>();
+        for (int i = 0; i < SCREEN_SETTINGS.length; i += 2) {
+            String key = "show" + SCREEN_SETTINGS[i].substring("hide".length());
+            if (Boolean.TRUE.equals(settings.get(key))) showScreens.add(SCREEN_SETTINGS[i + 1]);
+        }
+        String showCameraView = text(settings, "showCameraView");
         return new ActionConfig(edge, labels, scale, opacity, collapse, autoCollapse, makeRoom, hideOn, hideScreens,
-            onlyCameraViews, items, problems);
+            showOnly, showOn, showScreens, showCameraView, items, problems);
     }
 
     /** Each Hide the bar on switch and the navigation.view name it stands for. */
@@ -113,12 +132,21 @@ final class ActionConfig {
     static final String CAMERA_VIEW = "camera";
 
     /**
-     * Whether the bar shows with {@code path} underneath and {@code view} on top. With Only over
-     * camera views it shows only while a camera view is on top; the page underneath doesn't count.
+     * Whether the bar shows with {@code path} underneath and {@code view} on top; {@code viewId} names
+     * the camera view. Everywhere: all but the Hide the bar on pages and screens. Only on: a chosen
+     * screen on top, or the dashboard with a Show the bar on page.
      */
-    boolean shownOn(String path, String view) {
-        if (onlyCameraViews) return !items.isEmpty() && CAMERA_VIEW.equals(view);
-        return visibleAt(path) && !hidesScreen(view);
+    boolean shownOn(String path, String view, String viewId) {
+        if (!showOnly) return visibleAt(path) && !hidesScreen(view);
+        if (items.isEmpty()) return false;
+        if (view == null || "dashboard".equals(view)) {
+            if (path == null) return false;
+            String here = Paths.normalize(path);
+            for (String page : showOn) if (hides(page, here)) return true;
+            return false;
+        }
+        if (!showScreens.contains(view)) return false;
+        return !CAMERA_VIEW.equals(view) || showCameraView.isEmpty() || showCameraView.equals(viewId);
     }
 
     /** Whether the bar belongs on {@code path}. It shows everywhere except the Hide the bar on pages. */

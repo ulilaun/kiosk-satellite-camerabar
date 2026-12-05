@@ -28,7 +28,7 @@ public final class ControllerTest {
         fillsLabels();
         autoHideAndPages();
         hideOnScreens();
-        onlyOverCameraViews();
+        showOnlyOn();
         olderKioskSatellite();
         System.out.println("ControllerTest: " + checks + " checks passed");
     }
@@ -271,28 +271,46 @@ public final class ControllerTest {
         check(g.host.hides == 1, "the screen on top at startup counts");
     }
 
-    private static void onlyOverCameraViews() {
+    private static void showOnlyOn() throws Exception {
         Map<String, Object> s = settings(items("light.kitchen"));
-        s.put("onlyCameraViews", true);
+        s.put("showMode", "Only on");
+        s.put("showCameraViews", true);
+        s.put("showCameraView", "door");
+        s.put("hideCameraViews", true);
+        Map<String, Object> page = new HashMap<>();
+        page.put("page", "lovelace/door");
+        s.put("showOn", Arrays.asList(page));
         Fixture f = new Fixture(s);
         f.clock.flush();
-        check(f.host.barShows == 0, "no bar on the dashboard");
-        check(f.host.status.contains("camera view"), "status explains why");
+        check(f.host.barShows == 0, "no bar on an unlisted dashboard page");
+        check(f.host.status.contains("Show the bar on"), "status explains why");
         f.plugin.onEvent("ks.navigation.view", map("view", "calendar"));
         f.clock.flush();
-        check(f.host.barShows == 0, "no bar on another screen");
-        f.plugin.onEvent("ks.navigation.view", map("view", "camera"));
+        check(f.host.barShows == 0, "no bar on a screen that is not chosen");
+        Map<String, Object> garden = map("view", "camera");
+        garden.put("id", "garden");
+        f.plugin.onEvent("ks.navigation.view", garden);
         f.clock.flush();
-        check(f.host.barShows == 1, "the bar shows over a camera view");
+        check(f.host.barShows == 0, "no bar over another camera view");
+        Map<String, Object> door = map("view", "camera");
+        door.put("id", "door");
+        f.plugin.onEvent("ks.navigation.view", door);
+        f.clock.flush();
+        check(f.host.barShows == 1, "the bar shows over the chosen camera view, Hide the bar on is ignored");
         int hides = f.host.hides;
         f.plugin.onEvent("ks.navigation.view", map("view", "dashboard"));
         f.clock.flush();
         check(f.host.hides == hides + 1, "the bar leaves with the camera view");
+        f.plugin.onEvent("ks.browser.state", new HashMap<String, Object>());
+        f.host.reply("getDashboardState", true, map("currentPath", "/lovelace/door"));
+        f.clock.flush();
+        check(f.host.barShows == 2, "the bar shows on a listed dashboard page");
 
+        s.put("showCameraView", "");
         Fixture g = new Fixture(s);
-        g.host.reply("getNavigationView", true, map("view", "camera"));
+        g.host.reply("getNavigationView", true, garden);
         g.clock.flush();
-        check(g.host.barShows == 1, "a camera view on top at startup counts");
+        check(g.host.barShows == 1, "an empty camera view choice means every camera view, also at startup");
     }
 
     private static void olderKioskSatellite() {
