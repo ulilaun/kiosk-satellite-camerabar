@@ -499,7 +499,7 @@ public final class ActionBarPlugin implements KioskPlugin {
         PluginHost current = host;
         if (current == null) return;
         ActionConfig cfg = config;
-        boolean visible = !userHidden && cfg.visibleAt(path) && !cfg.hidesScreen(screenView);
+        boolean visible = !userHidden && cfg.shownOn(path, screenView);
         try {
             if (!visible) {
                 closeMenu();
@@ -535,7 +535,7 @@ public final class ActionBarPlugin implements KioskPlugin {
     private void scheduleAutoCollapse() {
         main.removeCallbacks(autoCollapse);
         ActionConfig cfg = config;
-        if (shown && host != null && !userHidden && cfg.visibleAt(path) && !cfg.hidesScreen(screenView) && openMenu < 0
+        if (shown && host != null && !userHidden && cfg.shownOn(path, screenView) && openMenu < 0
                 && !collapsed && cfg.collapse != ActionConfig.Collapse.OFF && cfg.autoCollapse > 0) {
             main.postDelayed(autoCollapse, cfg.autoCollapse * 1000L);
         }
@@ -647,6 +647,9 @@ public final class ActionBarPlugin implements KioskPlugin {
         }
         if (cfg.items.isEmpty()) text.append("Add an item to show the bar.");
         else if (userHidden) text.append("Hidden by the Hide action bar action. Run Show action bar to bring it back.");
+        else if (cfg.onlyCameraViews) {
+            if (!cfg.shownOn(path, screenView)) text.append("Shown only while a camera view is open.");
+        }
         else if (!cfg.visibleAt(path)) text.append("Hidden on this page, which is listed under Hide the bar on.");
         else if (cfg.hidesScreen(screenView)) text.append("Hidden on this screen, which is chosen under Hide the bar on.");
         String message = text.toString().trim();

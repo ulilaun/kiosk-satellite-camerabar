@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "ks-action-bar",
-  "name": "Action bar",
-  "version": "0.6.0",
+  "id": "ks-haustuer-bar",
+  "name": "Haustür-Leiste",
+  "version": "0.7.0",
   "apiVersion": 1,
   "minAppVersion": "2026.10.25",
   "minAndroidSdk": 26,
@@ -151,6 +151,14 @@
       "default": true,
       "group": "Behavior",
       "description": "End the dashboard beside the bar instead of under it."
+    },
+    {
+      "key": "onlyCameraViews",
+      "type": "boolean",
+      "title": "Only over camera views",
+      "default": false,
+      "group": "Behavior",
+      "description": "Show the bar only while a camera view is open, and hide it on every other page and screen. Hide the bar on is then ignored."
     },
     {
       "key": "hideOn",

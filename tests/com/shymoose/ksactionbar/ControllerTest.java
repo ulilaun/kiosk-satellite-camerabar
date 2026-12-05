@@ -28,6 +28,7 @@ public final class ControllerTest {
         fillsLabels();
         autoHideAndPages();
         hideOnScreens();
+        onlyOverCameraViews();
         olderKioskSatellite();
         System.out.println("ControllerTest: " + checks + " checks passed");
     }
@@ -268,6 +269,30 @@ public final class ControllerTest {
         g.host.reply("getNavigationView", true, map("view", "camera"));
         g.clock.flush();
         check(g.host.hides == 1, "the screen on top at startup counts");
+    }
+
+    private static void onlyOverCameraViews() {
+        Map<String, Object> s = settings(items("light.kitchen"));
+        s.put("onlyCameraViews", true);
+        Fixture f = new Fixture(s);
+        f.clock.flush();
+        check(f.host.barShows == 0, "no bar on the dashboard");
+        check(f.host.status.contains("camera view"), "status explains why");
+        f.plugin.onEvent("ks.navigation.view", map("view", "calendar"));
+        f.clock.flush();
+        check(f.host.barShows == 0, "no bar on another screen");
+        f.plugin.onEvent("ks.navigation.view", map("view", "camera"));
+        f.clock.flush();
+        check(f.host.barShows == 1, "the bar shows over a camera view");
+        int hides = f.host.hides;
+        f.plugin.onEvent("ks.navigation.view", map("view", "dashboard"));
+        f.clock.flush();
+        check(f.host.hides == hides + 1, "the bar leaves with the camera view");
+
+        Fixture g = new Fixture(s);
+        g.host.reply("getNavigationView", true, map("view", "camera"));
+        g.clock.flush();
+        check(g.host.barShows == 1, "a camera view on top at startup counts");
     }
 
     private static void olderKioskSatellite() {

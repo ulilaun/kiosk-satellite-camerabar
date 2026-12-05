@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 (fork ulilaun/kiosk-satellite-haustuer-bar)
+
+- **Added** **Only over camera views**: shows the bar only while a camera view is open, for example door controls over a doorbell camera, and keeps it off every dashboard page and other screen. **Hide the bar on** is ignored while it is on.
+- **Changed** plugin ID `ks-haustuer-bar` and name "Haustür-Leiste", so the fork installs next to the original Action bar.
+
 ## 0.6.0
 
 - **Added** **Hide the bar on screens**: switches that hide the bar while a camera view, the Calendar, Music Library, alarm list, app launcher, Call a kiosk, Now Playing or another page over the dashboard is open. Since 0.5.0 the bar stays over every screen, and this lets you keep it off screens it covers. Needs Kiosk Satellite 2026.11.14 or newer.

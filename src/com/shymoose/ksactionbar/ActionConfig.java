@@ -32,12 +32,15 @@ final class ActionConfig {
     final List<String> hideOn;
     /** Kiosk screens, as navigation.view names them, where the bar stays hidden. */
     final java.util.Set<String> hideScreens;
+    /** Show the bar only while a camera view is on top, and nowhere else. */
+    final boolean onlyCameraViews;
     final List<ActionItem> items;
     /** One line per row that could not be used. */
     final List<String> problems;
 
     private ActionConfig(Edge edge, boolean labels, float scale, float opacity, Collapse collapse, int autoCollapse,
-                         boolean makeRoom, List<String> hideOn, java.util.Set<String> hideScreens, List<ActionItem> items, List<String> problems) {
+                         boolean makeRoom, List<String> hideOn, java.util.Set<String> hideScreens, boolean onlyCameraViews,
+                         List<ActionItem> items, List<String> problems) {
         this.edge = edge;
         this.vertical = edge == Edge.LEFT || edge == Edge.RIGHT;
         this.labels = labels;
@@ -48,6 +51,7 @@ final class ActionConfig {
         this.makeRoom = makeRoom;
         this.hideOn = Collections.unmodifiableList(hideOn);
         this.hideScreens = Collections.unmodifiableSet(hideScreens);
+        this.onlyCameraViews = onlyCameraViews;
         this.items = Collections.unmodifiableList(items);
         this.problems = Collections.unmodifiableList(problems);
     }
@@ -89,7 +93,9 @@ final class ActionConfig {
         for (int i = 0; i < SCREEN_SETTINGS.length; i += 2) {
             if (Boolean.TRUE.equals(settings.get(SCREEN_SETTINGS[i]))) hideScreens.add(SCREEN_SETTINGS[i + 1]);
         }
-        return new ActionConfig(edge, labels, scale, opacity, collapse, autoCollapse, makeRoom, hideOn, hideScreens, items, problems);
+        boolean onlyCameraViews = Boolean.TRUE.equals(settings.get("onlyCameraViews"));
+        return new ActionConfig(edge, labels, scale, opacity, collapse, autoCollapse, makeRoom, hideOn, hideScreens,
+            onlyCameraViews, items, problems);
     }
 
     /** Each Hide the bar on switch and the navigation.view name it stands for. */
@@ -101,6 +107,18 @@ final class ActionConfig {
     /** Whether the bar stays hidden while {@code view} is the screen on top. Null is unknown and never hides. */
     boolean hidesScreen(String view) {
         return view != null && hideScreens.contains(view);
+    }
+
+    /** The navigation.view name of a camera view. */
+    static final String CAMERA_VIEW = "camera";
+
+    /**
+     * Whether the bar shows with {@code path} underneath and {@code view} on top. With Only over
+     * camera views it shows only while a camera view is on top; the page underneath doesn't count.
+     */
+    boolean shownOn(String path, String view) {
+        if (onlyCameraViews) return !items.isEmpty() && CAMERA_VIEW.equals(view);
+        return visibleAt(path) && !hidesScreen(view);
     }
 
     /** Whether the bar belongs on {@code path}. It shows everywhere except the Hide the bar on pages. */

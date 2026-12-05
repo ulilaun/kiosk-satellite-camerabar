@@ -1,3 +1,7 @@
+# Haustür-Leiste (fork of Action bar for Kiosk Satellite)
+
+> This is a fork of [dimatx/kiosk-satellite-action-bar](https://github.com/dimatx/kiosk-satellite-action-bar) with one extra setting, **Only over camera views** (under **Behavior**): the bar then shows only while a Kiosk Satellite camera view is open, such as door controls over the doorbell camera. Its plugin ID is `ks-haustuer-bar`, so it can be installed next to the original. Everything below is the original documentation.
+
 # Action bar for Kiosk Satellite
 
 **One-tap Home Assistant controls for [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) wall panels.** Switch a light, open the shades or lock up, from any page, without opening a dashboard. Each button shows its entity's live state, and Kiosk Satellite draws the bar with its own colors, type and icons, so it looks like part of the kiosk.
