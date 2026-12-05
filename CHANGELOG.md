@@ -1,9 +1,13 @@
 # Changelog
 
-## 0.7.0 (fork ulilaun/kiosk-satellite-haustuer-bar)
+## 0.7.1 (fork ulilaun/kiosk-satellite-camerabar)
+
+- **Changed** name "CameraBar" and plugin ID `ks-camera-bar`. This is a new plugin for Kiosk Satellite: remove Haustür-Leiste and install CameraBar.
+
+## 0.7.0
 
 - **Added** **Only over camera views**: shows the bar only while a camera view is open, for example door controls over a doorbell camera, and keeps it off every dashboard page and other screen. **Hide the bar on** is ignored while it is on.
-- **Changed** plugin ID `ks-haustuer-bar` and name "Haustür-Leiste", so the fork installs next to the original Action bar.
+- **Changed** plugin ID `ks-haustuer-bar` and name "Haustür-Leiste" (renamed in 0.7.1), so the fork installs next to the original Action bar.
 
 ## 0.6.0
 

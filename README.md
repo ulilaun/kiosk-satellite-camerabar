@@ -1,6 +1,6 @@
-# Haustür-Leiste (fork of Action bar for Kiosk Satellite)
+# CameraBar (fork of Action bar for Kiosk Satellite)
 
-> This is a fork of [dimatx/kiosk-satellite-action-bar](https://github.com/dimatx/kiosk-satellite-action-bar) with one extra setting, **Only over camera views** (under **Behavior**): the bar then shows only while a Kiosk Satellite camera view is open, such as door controls over the doorbell camera. Its plugin ID is `ks-haustuer-bar`, so it can be installed next to the original. Everything below is the original documentation.
+> This is a fork of [dimatx/kiosk-satellite-action-bar](https://github.com/dimatx/kiosk-satellite-action-bar) with one extra setting, **Only over camera views** (under **Behavior**): the bar then shows only while a Kiosk Satellite camera view is open, such as door controls over the doorbell camera. Its plugin ID is `ks-camera-bar`, so it can be installed next to the original. Everything below is the original documentation.
 
 # Action bar for Kiosk Satellite
 

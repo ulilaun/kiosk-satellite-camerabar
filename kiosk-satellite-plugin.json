@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "ks-haustuer-bar",
-  "name": "Haustür-Leiste",
-  "version": "0.7.0",
+  "id": "ks-camera-bar",
+  "name": "CameraBar",
+  "version": "0.7.1",
   "apiVersion": 1,
   "minAppVersion": "2026.10.25",
   "minAndroidSdk": 26,
