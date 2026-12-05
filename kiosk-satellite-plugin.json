@@ -158,7 +158,7 @@
       "title": "Only over camera views",
       "default": false,
       "group": "Behavior",
-      "description": "Show the bar only while a camera view is open, and hide it on every other page and screen. Hide the bar on is then ignored."
+      "description": "Show the bar only while a camera view is open. Hide the bar on is then ignored."
     },
     {
       "key": "hideOn",
